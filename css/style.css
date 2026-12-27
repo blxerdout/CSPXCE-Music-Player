@@ -726,6 +726,7 @@ input[type="range"]::-moz-range-progress {
   font-size: 0.58rem;
   color: var(--text-secondary);
   letter-spacing: 0.1em;
+  white-space: nowrap;
 }
 
 /* ── Buy Button ──────────────────────────────────────────────── */
@@ -1201,6 +1202,31 @@ input[type="range"]::-moz-range-progress {
 
 /* ── Responsive ──────────────────────────────────────────────── */
 @media (max-width: 560px) {
+  /* Header: title on one line that scales with the screen, status underneath */
+  #site-header {
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: clamp(0.72rem, 3.7vw, 1.1rem);
+    letter-spacing: 0.1em;
+    row-gap: 6px;
+    margin-bottom: 22px;
+  }
+
+  .header-bracket { font-size: 1.3em; }
+  .header-title   { white-space: nowrap; }
+
+  .header-status {
+    flex-basis: 100%;
+    text-align: center;
+    margin-left: 0;
+    white-space: nowrap;
+  }
+
+  /* Album rows: compact "BUY" pill so album names have room */
+  .album-row { gap: 11px; padding: 12px 14px; }
+  .buy-long  { display: none; }
+  .album-buy-btn { padding: 5px 10px; }
+
   #player {
     padding: 22px 18px 18px;
     border-radius: 24px;
