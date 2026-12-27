@@ -141,12 +141,36 @@
       <ul id="playlist-items"></ul>
     </div>
 
+    <!-- Mailing list button -->
+    <button id="btn-join" type="button" aria-haspopup="dialog" aria-controls="join-modal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/>
+      </svg>
+      JOIN THE LIST
+    </button>
+
 
   </div>
   <!-- /app -->
 
   <!-- Hidden native audio element -->
   <audio id="audio-engine" crossorigin="anonymous"></audio>
+
+  <!-- Mailing list panel (Kit) -->
+  <div id="join-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="join-title">
+    <div id="join-panel">
+      <button id="join-close" type="button" aria-label="Close">✕</button>
+      <h2 id="join-title">// JOIN THE LIST</h2>
+      <p class="join-sub">New music, releases and updates from Creative Spxce, straight to your inbox.</p>
+
+      <form id="join-form" action="https://app.kit.com/forms/10388637/subscriptions" method="post" target="_blank" novalidate>
+        <input id="join-email" type="email" name="email_address" placeholder="your@email.com" autocomplete="email" required aria-label="Email address" />
+        <button id="join-submit" type="submit">SUBSCRIBE</button>
+      </form>
+
+      <p id="join-msg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
 
   <!-- Install / Add-to-Home-Screen banner -->
   <div id="install-banner" class="hidden">
@@ -182,5 +206,6 @@
   <script src="js/visualizer.js"></script>
   <script src="js/player.js"></script>
   <script src="js/install.js"></script>
+  <script src="js/mailing-list.js"></script>
 </body>
 </html>
