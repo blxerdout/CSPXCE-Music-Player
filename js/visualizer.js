@@ -10,9 +10,9 @@ const Visualizer = (() => {
   let isRunning = false;
 
   // ── Colors (mirror CSS variables) ─────────────────────────
-  const BLUE_BRIGHT   = '#00d4ff';
-  const PURPLE_BRIGHT = '#bf5fff';
-  const BLUE_MID      = '#0090cc';
+  const BLUE_BRIGHT   = '#f1bbff';
+  const PURPLE_BRIGHT = '#c9a4ff';
+  const BLUE_MID      = '#c98fe0';
 
   // ── Resize canvas to match display size + DPR ─────────────
   function resize() {
@@ -67,7 +67,7 @@ const Visualizer = (() => {
     ctx.lineTo(W, midY);
     ctx.lineTo(0, midY);
     ctx.closePath();
-    ctx.fillStyle = 'rgba(0, 144, 204, 0.06)';
+    ctx.fillStyle = 'rgba(201, 143, 224, 0.06)';
     ctx.fill();
 
     // ── Primary waveform line — blue glow ──────────────────
@@ -91,7 +91,7 @@ const Visualizer = (() => {
       i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
     }
     ctx.lineWidth   = 2.8;
-    ctx.strokeStyle = `rgba(191, 95, 255, 0.28)`;
+    ctx.strokeStyle = `rgba(201, 164, 255, 0.28)`;
     ctx.shadowColor = PURPLE_BRIGHT;
     ctx.shadowBlur  = 18;
     ctx.stroke();
@@ -99,7 +99,7 @@ const Visualizer = (() => {
     // ── Center baseline ────────────────────────────────────
     ctx.shadowBlur  = 0;
     ctx.lineWidth   = 0.5;
-    ctx.strokeStyle = 'rgba(0, 212, 255, 0.12)';
+    ctx.strokeStyle = 'rgba(241, 187, 255, 0.12)';
     ctx.beginPath();
     ctx.moveTo(0, midY);
     ctx.lineTo(W, midY);
@@ -110,7 +110,7 @@ const Visualizer = (() => {
   function drawIdleLine(W, H) {
     const midY = H / 2;
     ctx.lineWidth   = 1;
-    ctx.strokeStyle = 'rgba(0, 212, 255, 0.15)';
+    ctx.strokeStyle = 'rgba(241, 187, 255, 0.15)';
     ctx.shadowBlur  = 0;
     ctx.beginPath();
     ctx.moveTo(0, midY);

@@ -1,39 +1,49 @@
 /* ============================================================
-   Creative Spxce Music — Retro Anime Cyberpunk Theme
-   Color Palette: Deep space bg · Neon purple · Electric blue
+   Creative Spxce Music — Midnight Lilac Theme
+   Color Palette: Plum glow → near-black · Frosted glass · Lilac accents
    ============================================================ */
 
 /* ── Variables ─────────────────────────────────────────────── */
 :root {
-  --bg-void:        #04020f;
-  --bg-deep:        #080518;
-  --bg-card:        #0d0a22;
-  --bg-card-alt:    #110e2a;
+  /* Dark plum surfaces */
+  --bg-void:        #120d18;   /* near-black with a violet cast */
+  --bg-deep:        #1c1426;
+  --bg-card:        rgba(255, 255, 255, 0.06);   /* frosted glass */
+  --bg-card-alt:    rgba(255, 255, 255, 0.03);
 
-  --purple-bright:  #bf5fff;
-  --purple-mid:     #8a2be2;
-  --purple-dark:    #3b0f6e;
-  --blue-bright:    #00d4ff;
-  --blue-mid:       #0090cc;
-  --blue-dark:      #003a55;
+  /* Accents — lilac + soft orchid pink */
+  --purple-bright:  #c9a4ff;
+  --purple-mid:     #9b72d9;
+  --purple-dark:    #3a2a52;
+  --blue-bright:    #f1bbff;   /* orchid (kept the old variable name) */
+  --blue-mid:       #c98fe0;
+  --blue-dark:      #4a2a5c;
 
-  --text-primary:   #e8d5ff;
-  --text-secondary: #7a6899;
-  --text-dim:       #3d2e5c;
+  --text-primary:   #ffffff;
+  --text-secondary: #b6abc6;
+  --text-dim:       #5e5370;
 
-  --glow-purple:    0 0 8px #bf5fff, 0 0 20px #8a2be288, 0 0 40px #3b0f6e55;
-  --glow-blue:      0 0 8px #00d4ff, 0 0 20px #0090cc88, 0 0 40px #003a5555;
-  --glow-text-p:    0 0 6px #bf5fff, 0 0 12px #8a2be2;
-  --glow-text-b:    0 0 6px #00d4ff, 0 0 12px #0090cc;
+  /* Soft glows */
+  --glow-purple:    0 0 18px rgba(201, 164, 255, 0.35);
+  --glow-blue:      0 0 18px rgba(241, 187, 255, 0.35);
+  --glow-text-p:    0 0 12px rgba(201, 164, 255, 0.35);
+  --glow-text-b:    0 0 12px rgba(241, 187, 255, 0.30);
 
-  --border-purple:  1px solid #8a2be266;
-  --border-blue:    1px solid #00d4ff44;
-  --border-bright:  1px solid #bf5fff88;
+  /* Drop shadow used behind every image */
+  --img-shadow:     0 14px 30px rgba(0, 0, 0, 0.55), 0 4px 10px rgba(0, 0, 0, 0.35);
+
+  --border-purple:  1px solid rgba(255, 255, 255, 0.10);
+  --border-blue:    1px solid rgba(255, 255, 255, 0.10);
+  --border-bright:  1px solid rgba(255, 255, 255, 0.18);
 
   --font-display:   'Orbitron', sans-serif;
   --font-mono:      'Share Tech Mono', monospace;
 
-  --radius-card:    6px;
+  /* Rounded everything */
+  --radius-card:    28px;
+  --radius-art:     22px;
+  --radius-thumb:   12px;
+  --radius-pill:    999px;
   --transition:     0.2s ease;
 }
 
@@ -52,6 +62,12 @@ html {
 
 body {
   background-color: var(--bg-void);
+  /* Plum glow at the top fading down to near-black */
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(176, 108, 214, 0.75) 0%, rgba(110, 60, 150, 0.35) 45%, transparent 75%),
+    radial-gradient(ellipse 60% 40% at 85% 30%, rgba(214, 140, 230, 0.25) 0%, transparent 70%),
+    linear-gradient(180deg, #3a2550 0%, #1c1426 45%, #120d18 100%);
+  background-attachment: fixed;
   color: var(--text-primary);
   font-family: var(--font-mono);
   min-height: 100vh;
@@ -67,16 +83,17 @@ body {
   height: 100%;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.72;
+  opacity: 0.45;
 }
 
 /* ── Background Grid ────────────────────────────────────────── */
 #bg-grid {
+  display: none;   /* hidden for the soft lilac theme */
   position: fixed;
   inset: 0;
   background-image:
-    linear-gradient(rgba(138, 43, 226, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(138, 43, 226, 0.07) 1px, transparent 1px);
+    linear-gradient(rgba(155, 77, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(155, 77, 255, 0.07) 1px, transparent 1px);
   background-size: 40px 40px;
   pointer-events: none;
   z-index: 0;
@@ -88,19 +105,20 @@ body {
   position: absolute;
   inset: 0;
   background: radial-gradient(ellipse 80% 60% at 50% 100%,
-    transparent 40%, var(--bg-void) 100%);
+    transparent 40%, rgba(255, 255, 255, 0.55) 100%);
 }
 
 /* ── Scanlines overlay ──────────────────────────────────────── */
 #scanlines {
+  display: none;   /* hidden for the soft lilac theme */
   position: fixed;
   inset: 0;
   background: repeating-linear-gradient(
     to bottom,
     transparent 0px,
     transparent 3px,
-    rgba(0, 0, 0, 0.18) 3px,
-    rgba(0, 0, 0, 0.18) 4px
+    rgba(120, 90, 180, 0.04) 3px,
+    rgba(120, 90, 180, 0.04) 4px
   );
   pointer-events: none;
   z-index: 1;
@@ -151,8 +169,8 @@ body {
 .header-status {
   font-family: var(--font-mono);
   font-size: 0.65rem;
-  color: #39ff14;
-  text-shadow: 0 0 6px #39ff14;
+  color: #9af0c4;
+  text-shadow: 0 0 8px rgba(154, 240, 196, 0.45);
   letter-spacing: 0.1em;
   margin-left: 10px;
   animation: status-blink 3s ease-in-out infinite;
@@ -168,7 +186,7 @@ body {
   position: relative;
   width: 100%;
   max-width: 520px;
-  margin-bottom: 6px;
+  margin-bottom: 14px;
 }
 
 #visualizer {
@@ -176,15 +194,16 @@ body {
   width: 100%;
   height: 90px;
   border: var(--border-blue);
-  border-bottom: none;
-  background: transparent;
-  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .vis-label {
   position: absolute;
   top: 6px;
-  right: 10px;
+  right: 22px;
   font-size: 0.6rem;
   color: var(--blue-mid);
   letter-spacing: 0.12em;
@@ -198,18 +217,19 @@ body {
   max-width: 520px;
   background: linear-gradient(160deg, var(--bg-card) 0%, var(--bg-card-alt) 100%);
   border: var(--border-blue);
-  border-top: 2px solid var(--blue-bright);
-  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  border-radius: var(--radius-card);
   padding: 28px 28px 24px;
   box-shadow:
-    0 0 0 1px var(--purple-dark),
-    var(--glow-blue),
-    0 24px 60px rgba(0, 0, 0, 0.7);
-  margin-bottom: 4px;
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  margin-bottom: 14px;
 }
 
 /* Corner decorations */
 .corner {
+  display: none;   /* square brackets clash with rounded cards */
   position: absolute;
   width: 14px;
   height: 14px;
@@ -229,12 +249,12 @@ body {
 
 #album-art-inner {
   position: relative;
-  width: 160px;
-  height: 160px;
-  border-radius: 4px;
+  width: 200px;
+  height: 200px;
+  border-radius: var(--radius-art);
   overflow: hidden;
   border: var(--border-bright);
-  box-shadow: var(--glow-purple), 0 8px 24px rgba(0,0,0,0.6);
+  box-shadow: var(--img-shadow), 0 0 60px rgba(201, 164, 255, 0.30);
   flex-shrink: 0;
 }
 
@@ -260,9 +280,9 @@ body {
   inset: 0;
   background: linear-gradient(
     135deg,
-    rgba(191, 95, 255, 0.08) 0%,
+    rgba(201, 164, 255, 0.08) 0%,
     transparent 40%,
-    rgba(0, 212, 255, 0.08) 100%
+    rgba(241, 187, 255, 0.08) 100%
   );
   pointer-events: none;
 }
@@ -308,9 +328,9 @@ body {
   gap: 8px;
   padding: 8px 12px;
   margin-bottom: 18px;
-  background: rgba(191, 95, 255, 0.06);
-  border: 1px solid rgba(191, 95, 255, 0.3);
-  border-radius: 4px;
+  background: rgba(201, 164, 255, 0.06);
+  border: 1px solid rgba(201, 164, 255, 0.3);
+  border-radius: 16px;
   font-size: 0.6rem;
   letter-spacing: 0.1em;
   color: var(--text-secondary);
@@ -325,16 +345,16 @@ body {
   text-decoration: none;
   color: var(--blue-bright);
   border: 1px solid var(--blue-mid);
-  border-radius: 3px;
+  border-radius: var(--radius-pill);
   padding: 3px 7px;
-  background: rgba(0, 212, 255, 0.06);
+  background: rgba(241, 187, 255, 0.06);
   white-space: nowrap;
   transition: color var(--transition), background var(--transition),
               border-color var(--transition), box-shadow var(--transition);
 }
 
 #preview-notice a:hover {
-  color: var(--bg-void);
+  color: #1c1426;
   background: var(--blue-bright);
   border-color: var(--blue-bright);
   box-shadow: var(--glow-blue);
@@ -457,8 +477,8 @@ input[type="range"]::-moz-range-progress {
   align-items: center;
   justify-content: center;
   background: transparent;
-  border: var(--border-purple);
-  border-radius: 4px;
+  border: 1px solid transparent;
+  border-radius: 50%;
   color: var(--text-secondary);
   cursor: pointer;
   transition: color var(--transition), border-color var(--transition), box-shadow var(--transition), transform var(--transition);
@@ -491,16 +511,16 @@ input[type="range"]::-moz-range-progress {
   width: 54px;
   height: 54px;
   border-radius: 50% !important;
-  border: 2px solid var(--blue-bright) !important;
-  color: var(--blue-bright) !important;
-  box-shadow: var(--glow-blue) !important;
-  background: radial-gradient(circle, rgba(0, 212, 255, 0.08) 0%, transparent 70%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), var(--glow-purple) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
   position: relative;
 }
 
 #btn-play:hover {
-  background: radial-gradient(circle, rgba(0, 212, 255, 0.18) 0%, transparent 70%) !important;
-  box-shadow: 0 0 14px var(--blue-bright), 0 0 28px var(--blue-mid), 0 0 50px var(--blue-dark) !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 28px rgba(201, 164, 255, 0.55) !important;
   transform: scale(1.06) translateY(0px) !important;
 }
 
@@ -555,11 +575,12 @@ input[type="range"]::-moz-range-progress {
   max-width: 520px;
   background: var(--bg-card);
   border: var(--border-blue);
-  border-top: none;
-  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  border-radius: var(--radius-card);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   overflow: hidden;
   margin-bottom: 28px;
-  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
 
 #playlist-header {
@@ -568,7 +589,7 @@ input[type="range"]::-moz-range-progress {
   align-items: center;
   padding: 10px 16px 9px;
   border-bottom: 1px solid var(--purple-dark);
-  background: linear-gradient(90deg, rgba(138,43,226,0.1) 0%, transparent 100%);
+  background: linear-gradient(90deg, rgba(155, 114, 217,0.1) 0%, transparent 100%);
 }
 
 .playlist-label {
@@ -597,7 +618,7 @@ input[type="range"]::-moz-range-progress {
   width: 4px;
 }
 #playlist-items::-webkit-scrollbar-track {
-  background: var(--bg-deep);
+  background: transparent;
 }
 #playlist-items::-webkit-scrollbar-thumb {
   background: var(--purple-mid);
@@ -608,7 +629,7 @@ input[type="range"]::-moz-range-progress {
 /* ── Album Group ─────────────────────────────────────────────── */
 .album-group {
   list-style: none;
-  border-bottom: 1px solid rgba(59, 15, 110, 0.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .album-group:last-child { border-bottom: none; }
@@ -635,7 +656,7 @@ input[type="range"]::-moz-range-progress {
 }
 
 .album-row:hover {
-  background: rgba(138, 43, 226, 0.1);
+  background: rgba(155, 114, 217, 0.1);
 }
 
 .album-row:hover::before {
@@ -644,7 +665,7 @@ input[type="range"]::-moz-range-progress {
 }
 
 .album-group.open .album-row {
-  background: linear-gradient(90deg, rgba(191, 95, 255, 0.08) 0%, transparent 100%);
+  background: linear-gradient(90deg, rgba(201, 164, 255, 0.08) 0%, transparent 100%);
 }
 
 .album-group.open .album-row::before {
@@ -654,13 +675,14 @@ input[type="range"]::-moz-range-progress {
 
 /* ── Album Cover ─────────────────────────────────────────────── */
 .album-cover {
-  width: 46px;
-  height: 46px;
-  border-radius: 3px;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-thumb);
   object-fit: cover;
   flex-shrink: 0;
   border: 1px solid var(--purple-dark);
   background-color: var(--bg-deep);
+  box-shadow: var(--img-shadow);
   transition: border-color var(--transition), box-shadow var(--transition);
 }
 
@@ -670,7 +692,7 @@ input[type="range"]::-moz-range-progress {
 
 .album-group.open .album-cover {
   border-color: var(--purple-bright);
-  box-shadow: var(--glow-purple);
+  box-shadow: var(--img-shadow), var(--glow-purple);
 }
 
 /* ── Album Info ──────────────────────────────────────────────── */
@@ -720,9 +742,9 @@ input[type="range"]::-moz-range-progress {
   text-decoration: none;
   color: var(--blue-bright);
   border: 1px solid var(--blue-mid);
-  border-radius: 3px;
-  background: rgba(0, 212, 255, 0.06);
-  box-shadow: 0 0 6px rgba(0, 212, 255, 0.15);
+  border-radius: var(--radius-pill);
+  background: rgba(241, 187, 255, 0.06);
+  box-shadow: 0 0 6px rgba(241, 187, 255, 0.15);
   flex-shrink: 0;
   white-space: nowrap;
   transition: color var(--transition), background var(--transition),
@@ -736,7 +758,7 @@ input[type="range"]::-moz-range-progress {
 }
 
 .album-buy-btn:hover {
-  color: var(--bg-void);
+  color: #1c1426;
   background: var(--blue-bright);
   border-color: var(--blue-bright);
   box-shadow: var(--glow-blue);
@@ -768,7 +790,7 @@ input[type="range"]::-moz-range-progress {
   height: 0;
   overflow: hidden;
   transition: height 0.38s cubic-bezier(0.4, 0, 0.2, 1);
-  background: rgba(0, 0, 0, 0.2);
+  background: rgba(0, 0, 0, 0.18);
 }
 
 /* ── Individual Track Item ───────────────────────────────────── */
@@ -777,7 +799,7 @@ input[type="range"]::-moz-range-progress {
   align-items: center;
   gap: 11px;
   padding: 10px 16px 10px 24px;
-  border-bottom: 1px solid rgba(59, 15, 110, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
   cursor: pointer;
   position: relative;
   opacity: 1;
@@ -800,7 +822,7 @@ input[type="range"]::-moz-range-progress {
 }
 
 .track-item:hover {
-  background: rgba(0, 212, 255, 0.06);
+  background: rgba(241, 187, 255, 0.06);
 }
 
 .track-item:hover::before {
@@ -809,7 +831,7 @@ input[type="range"]::-moz-range-progress {
 }
 
 .track-item.active {
-  background: linear-gradient(90deg, rgba(0, 212, 255, 0.1) 0%, rgba(138, 43, 226, 0.05) 100%);
+  background: linear-gradient(90deg, rgba(241, 187, 255, 0.1) 0%, rgba(155, 114, 217, 0.05) 100%);
 }
 
 .track-item.active::before {
@@ -922,9 +944,12 @@ input[type="range"]::-moz-range-progress {
   justify-content: space-between;
   gap: 12px;
   padding: 14px 20px;
-  background: linear-gradient(180deg, var(--bg-card-alt) 0%, var(--bg-deep) 100%);
-  border-top: 1px solid var(--blue-bright);
-  box-shadow: 0 -4px 24px rgba(0, 212, 255, 0.18);
+  background: rgba(36, 24, 50, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.45);
   animation: banner-up 0.35s ease;
 }
 
@@ -980,11 +1005,11 @@ input[type="range"]::-moz-range-progress {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--bg-void);
+  color: #1c1426;
   background: var(--blue-bright);
   border: none;
-  border-radius: 3px;
-  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  padding: 8px 18px;
   cursor: pointer;
   white-space: nowrap;
   box-shadow: var(--glow-blue);
@@ -993,7 +1018,7 @@ input[type="range"]::-moz-range-progress {
 }
 
 #btn-install:hover {
-  background: #40e8ff;
+  background: #f8d6ff;
   box-shadow: 0 0 14px var(--blue-bright), 0 0 28px var(--blue-mid);
 }
 
@@ -1021,26 +1046,20 @@ input[type="range"]::-moz-range-progress {
 @media (max-width: 560px) {
   #player {
     padding: 22px 18px 18px;
-    border-radius: 0;
-    border-left: none;
-    border-right: none;
+    border-radius: 24px;
   }
 
   #visualizer {
-    border-radius: 0;
-    border-left: none;
-    border-right: none;
+    border-radius: 24px;
   }
 
   #playlist {
-    border-radius: 0;
-    border-left: none;
-    border-right: none;
+    border-radius: 24px;
   }
 
   #album-art-inner {
-    width: 130px;
-    height: 130px;
+    width: 170px;
+    height: 170px;
   }
 
   #btn-play {

@@ -17,14 +17,14 @@
     coreRotSpeed:  0.000408,   // core spins slightly faster
     maxRadius:     0.46,       // galaxy radius as fraction of min(w,h)
 
-    // Color palette — purple / blue / white
+    // Color palette — lilac / orchid / white, to match the plum theme
     colors: [
-      { r: 191, g:  95, b: 255 },   // purple-bright
-      { r:   0, g: 212, b: 255 },   // blue-bright
-      { r: 138, g:  43, b: 226 },   // purple-mid
-      { r:   0, g: 144, b: 204 },   // blue-mid
-      { r: 220, g: 200, b: 255 },   // lavender-white
-      { r: 255, g: 255, b: 255 },   // pure white (hot stars)
+      { r: 201, g: 164, b: 255 },   // lilac
+      { r: 241, g: 187, b: 255 },   // orchid
+      { r: 155, g: 114, b: 217 },   // soft violet
+      { r: 255, g: 214, b: 240 },   // blush
+      { r: 230, g: 220, b: 255 },   // lavender-white
+      { r: 255, g: 255, b: 255 },   // white
     ],
   };
 
@@ -211,9 +211,9 @@
 
     // Outer haze
     const haze = ctx.createRadialGradient(0, 0, 0, 0, 0, maxR * 0.38);
-    haze.addColorStop(0,   rgba({ r: 138, g: 43, b: 226 }, 0.10));
-    haze.addColorStop(0.4, rgba({ r:  80, g: 20, b: 160 }, 0.05));
-    haze.addColorStop(1,   rgba({ r:   0, g:  0, b:   0 }, 0));
+    haze.addColorStop(0,   rgba({ r: 176, g: 108, b: 214 }, 0.14));
+    haze.addColorStop(0.4, rgba({ r: 120, g:  70, b: 160 }, 0.06));
+    haze.addColorStop(1,   rgba({ r: 255, g: 255, b: 255 }, 0));
     ctx.beginPath();
     ctx.arc(0, 0, maxR * 0.38, 0, Math.PI * 2);
     ctx.fillStyle = haze;
@@ -221,10 +221,10 @@
 
     // Inner bright core
     const core = ctx.createRadialGradient(0, 0, 0, 0, 0, maxR * 0.10);
-    core.addColorStop(0,   rgba({ r: 255, g: 245, b: 255 }, 0.55));
-    core.addColorStop(0.3, rgba({ r: 191, g:  95, b: 255 }, 0.25));
-    core.addColorStop(0.7, rgba({ r: 138, g:  43, b: 226 }, 0.10));
-    core.addColorStop(1,   rgba({ r:   0, g:   0, b:   0 }, 0));
+    core.addColorStop(0,   rgba({ r: 255, g: 245, b: 255 }, 0.5));
+    core.addColorStop(0.3, rgba({ r: 201, g: 164, b: 255 }, 0.25));
+    core.addColorStop(0.7, rgba({ r: 155, g: 114, b: 217 }, 0.10));
+    core.addColorStop(1,   rgba({ r: 255, g: 255, b: 255 }, 0));
     ctx.beginPath();
     ctx.arc(0, 0, maxR * 0.10, 0, Math.PI * 2);
     ctx.fillStyle = core;
